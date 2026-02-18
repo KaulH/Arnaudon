@@ -1,0 +1,361 @@
+:root {
+  /* Couleurs professionnelles et robustes */
+  --color-dark-bg: #1a1a1a;   /* Fond sombre (métal) */
+  --color-page-bg: #f8fafc;  /* Fond de page clair */
+  --color-card: #ffffff;
+  --color-primary: #a31515;  /* Un rouge foncé pour l'accent */
+  --color-text-dark: #333333;
+  --color-text-light: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  background: var(--color-page-bg);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------
+   GLOBAL CONTAINER
+-------------------------------------------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* --------------------------------------------------
+   HEADER / NAVIGATION MODERNE
+-------------------------------------------------- */
+
+.main-header {
+  background: rgba(255, 255, 255, 0.9); /* Blanc semi-transparent */
+  backdrop-filter: blur(8px);           /* Effet verré */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.6rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.header-logo {
+  width: 170px;  /* Taille plus raisonnable */
+  height: auto;
+  border-radius: 4px;
+}
+
+.menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+}
+
+.menu a {
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--color-text-dark);
+  position: relative;
+  padding-bottom: 4px;
+  transition: all 0.25s ease;
+}
+
+.menu a:hover {
+  color: var(--color-primary);
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--color-primary);
+  transition: width .25s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------
+   HERO / NOIR + ROUGE STYLE ARNAUDON
+-------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding: 6rem 0 5rem;
+  color: white;
+  text-align: center;
+
+  /* Fond noir profond avec rouge adouci */
+  background: linear-gradient(
+      rgba(0,0,0,0.9),           /* Noir dominant */
+      rgba(163, 21, 21, 0.25)    /* Rouge adouci sur le bas */
+    ),
+    url('/assets/background-metal.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Vignette moderne pour la profondeur */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(0,0,0,0.6)
+  );
+  pointer-events: none;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: .8rem;
+  color: white;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+/* --------------------------------------------------
+   BOUTONS
+-------------------------------------------------- */
+
+.btn {
+  padding: .8rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border: 1px solid var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: #8b1212;
+  border-color: #8b1212;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-text-light);
+  color: var(--color-text-light);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------
+   CONTENT / SECTIONS
+-------------------------------------------------- */
+
+.page-content {
+  padding: 3rem 1.5rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+  border-bottom: 3px solid var(--color-primary);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+  margin: 0 auto 2rem;
+  display: block;
+  width: fit-content;
+}
+
+.services-section, .about-section {
+  padding: 2rem 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Styles pour les cartes de service avec images */
+.service-card {
+  background: var(--color-card);
+  padding: 0; /* Retirer le padding pour que l'image touche le bord */
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-top: 4px solid var(--color-primary);
+  transition: transform 0.3s;
+  overflow: hidden; /* Important pour que l'image ne déborde pas du bord arrondi */
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-image-container {
+  width: 100%;
+  height: 200px; /* Hauteur fixe pour que toutes les images soient uniformes */
+  overflow: hidden;
+  margin-bottom: 1rem; /* Espace entre l'image et le titre */
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recadre l'image pour couvrir le conteneur sans la déformer */
+  transition: transform 0.3s ease-in-out;
+}
+
+.service-card:hover .service-image {
+  /* Effet d'agrandissement au survol pour un look moderne */
+  transform: scale(1.05);
+}
+
+/* Remettre le padding à l'intérieur de la carte pour le texte */
+.service-card h3 {
+  color: var(--color-primary);
+  margin-top: 0; /* Ajustement pour l'espacement après l'image */
+  font-size: 1.3rem;
+  padding: 0 1.5rem; /* Padding horizontal pour le titre */
+}
+
+.service-card p {
+    padding: 0 1.5rem 1.5rem; /* Padding horizontal et en bas pour le paragraphe */
+}
+
+
+.about-section {
+  text-align: center;
+  max-width: 800px;
+  margin: 4rem auto;
+}
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+.footer {
+  background: var(--color-dark-bg);
+  padding: 2.5rem 1rem;
+  border-top: 5px solid var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.footer-item {
+  margin: .3rem 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.footer a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .main-nav {
+    margin-top: 1rem;
+  }
+
+  .menu {
+    justify-content: center;
+  }
+  
+  .hero {
+    padding: 3rem 0;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .tagline {
+    font-size: 1rem;
+  }
+  
+  .cta-group {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .btn {
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Ajustement pour mobile des cartes de service */
+  .service-card {
+    padding: 0; /* Garde le padding à 0 pour les images */
+  }
+
+  .service-card h3, .service-card p {
+    padding: 0 1rem; /* Réduire le padding horizontal sur mobile */
+  }
+
+  .service-card p {
+    padding-bottom: 1rem;
+  }
+
+  .header-logo {
+    /* Retour à une taille plus compacte pour mobile si 200px est trop grand */
+    width: 120px;
+  }
+}

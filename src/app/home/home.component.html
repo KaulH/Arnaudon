@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<div class="hero">
+  <div class="header-content container">
+    <h1>SARL Arnaudon</h1>
+    <h2>Spécialiste en Métallerie & Serrurerie</h2>
+    <p class="tagline">Fabrication artisanale sur mesure de structures métalliques, bâtiments, portails, escaliers, garde-corps et diverses constructions métalliques</p>
+    <div class="cta-group">
+        <br><br>
+      <a class="btn btn-primary" routerLink="/realisations">Voir nos réalisations</a>
+      <a class="btn btn-outline" routerLink="/contact">Contactez nous pour un devis</a>
+    </div>
+  </div>
+</div>
+
+<main class="container page-content">
+  <section class="services-section">
+    <h2 class="section-title">Nos Principaux Domaines d'Expertise</h2><br>
+    <div class="services-grid">
+      <article *ngFor="let s of services" class="service-card">
+        <div class="service-image-container">
+          <img [src]="s.image" [alt]="'Image de ' + s.title" class="service-image">
+        </div>
+        
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </article>
+    </div>
+  </section>
+  
+  </main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-title">SARL Arnaudon Métallerie</p>
+
+    <p class="footer-item">
+      © <span>{{ year }}</span> - Tous droits réservés
+    </p>
+
+    <p class="footer-item">
+      📍 ZA du Martouret, 43320 Sanssac-l'Église
+    </p>
+
+    <p class="footer-item">
+      ✉️ 
+      <a href="mailto:sarl.arnaudon&#64;gmail.com">
+        sarl.arnaudon&#64;gmail.com
+      </a>
+    </p>
+
+    <p class="footer-item">
+      📞 <a href="tel:0672197127">06 72 19 71 27</a>
+    </p>
+  </div>
+</footer>
+
